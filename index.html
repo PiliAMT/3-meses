@@ -6,7 +6,7 @@
     <title>Para Minha Fada Figuinho &lt;3</title>
     <style>
         body {
-            /* Fundo principal do site (Laranja/Pêssego) */
+            /* Fundo principal do site */
             cursor: url('https://cur.cursors-4u.net/symbols/sym-1/sym46.cur'), auto;
             background: url('https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGp4d2J4cTM4ZThpMW1kZ2NuM3Nramk3dXRnZXlqZ215bng5OHczMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/DDZXyEcpMEpck/giphy.gif') repeat;
             background-color: #ffebcc;
@@ -15,29 +15,33 @@
             text-align: center;
             margin: 0;
             padding: 20px;
+            
+            /* Trava a tela para não rolar enquanto a carta estiver fechada */
+            overflow: hidden; 
         }
 
         /* --- ESTILOS DA TELA DA CARTINHA --- */
         #tela-cartinha {
             position: fixed;
+            /* Usa top/bottom no lugar de 100vh para evitar bugs no iOS Safari */
             top: 0;
             left: 0;
-            width: 100vw;
-            height: 100vh;
-            
-            /* 👇 MUDANÇA AQUI: GIF DE FUNDO DA CARTINHA 👇 */
-            /* Se quiser trocar, substitua a URL abaixo */
+            right: 0;
+            bottom: 0;
             background: url('https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWJvNG5xMnJvZXZtZnM3cm9zOTd5Z3R5ajA1d3NtbXpkYjR3M2pzbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/t8xgPfC5oNIRMrNooe/giphy.gif') repeat;
-            /* 👆 ----------------------------------------- 👆 */
-            
+            background-color: #ff8800; /* Cor de fallback caso o GIF demore milissegundos a mais */
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            z-index: 9999; /* Fica por cima de tudo */
+            z-index: 9999;
+            
+            /* Aceleração de hardware e transição suave */
+            -webkit-transform: translateZ(0); 
+            transition: opacity 0.5s ease-out;
         }
         .envelope {
-            background-color: rgba(255, 255, 255, 0.9); /* Leve transparência para ver o glitter atrás */
+            background-color: rgba(255, 255, 255, 0.95);
             border: 4px dashed #cc3300;
             padding: 40px;
             border-radius: 10px;
@@ -60,6 +64,17 @@
         }
         .botao-abrir:active {
             transform: scale(0.95);
+        }
+
+        /* --- ESTILOS DO SITE PRINCIPAL --- */
+        #site-principal {
+            /* Esconde visualmente para não travar o iOS, mas mantém no código pro letreiro funcionar */
+            opacity: 0;
+            position: absolute;
+            pointer-events: none;
+            left: 0;
+            right: 0;
+            transition: opacity 1s ease-in; /* Fade in do site */
         }
 
         /* Restante do CSS original */
@@ -87,7 +102,7 @@
 
     <div id="site-principal">
         <div class="container">
-            <h1>STATUS: 3 meses perdidamente apaixonados! 🥰</h1>
+            <h1>Feliz 3 meses meu amor!!!🥰 3 meses perdidamente apaixonados! 🥰</h1>
             
             <marquee scrollamount="6">✦ ✨ 3 meses junto da mulher mais linda, engraçada e gentil do universo ✨ ✦</marquee>
 
@@ -106,7 +121,7 @@
             </div>
 
             <div class="player-musica">
-                <p style="margin: 0 0 5px 0; font-size: 0.8em; color: #555;">🎵 Som na caixa amor:</p>
+                <p style="margin: 0 0 5px 0; font-size: 0.8em; color: #555;"> Você é o meu amor mesmo... </p>
                 <audio id="musica-fundo" controls loop>
                     <source src="nossa-musica.mp3" type="audio/mpeg">
                     Seu navegador não suporta áudio.
@@ -124,12 +139,28 @@
     </div>
 
     <script>
-        // Função para esconder a cartinha, revelando o site (e o letreiro já em movimento)
         function abrirSurpresa() {
-            document.getElementById('tela-cartinha').style.display = 'none';
+            const cartinha = document.getElementById('tela-cartinha');
+            const site = document.getElementById('site-principal');
             
-            // Dá o play automático na música agora que o usuário já interagiu!
+            // 1. Inicia o fade out da cartinha
+            cartinha.style.opacity = '0';
+            
+            // 2. Toca a música imediatamente
             document.getElementById('musica-fundo').play();
+            
+            // 3. Espera 500ms (tempo do fade) para sumir com a carta de vez e mostrar o site
+            setTimeout(() => {
+                cartinha.style.display = 'none';
+                
+                // Libera o scroll da página novamente
+                document.body.style.overflow = 'auto';
+                
+                // Faz o site aparecer suavemente
+                site.style.position = 'relative';
+                site.style.opacity = '1';
+                site.style.pointerEvents = 'auto';
+            }, 500);
         }
 
         const dataInicio = new Date(2026, 1, 21, 20, 0, 0); 
