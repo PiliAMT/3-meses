@@ -3,75 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz 3 Meses!!! &lt;3</title>
+    <title>Para Minha Fada Figuinho &lt;3</title>
     <style>
         body {
-            /* Fundo clássico de glitter animado */
-            background: url('https://media.giphy.com/media/26FPCXjlEdKLoQ7yM/giphy.gif') repeat;
-            background-color: #ffccff;
-            color: #ff00ff;
+            /* Fundo principal do site (Laranja/Pêssego) */
+            cursor: url('https://cur.cursors-4u.net/symbols/sym-1/sym46.cur'), auto;
+            background: url('https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGp4d2J4cTM4ZThpMW1kZ2NuM3Nramk3dXRnZXlqZ215bng5OHczMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/DDZXyEcpMEpck/giphy.gif') repeat;
+            background-color: #ffebcc;
+            color: #cc5200;
             font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
             text-align: center;
             margin: 0;
             padding: 20px;
-            cursor: crosshair; /* Cursor diferentão */
         }
-        h1 {
-            font-size: 3em;
-            text-shadow: 2px 2px #00ffff;
-            animation: piscar 1s linear infinite; /* Simulando a antiga tag <blink> */
+
+        /* --- ESTILOS DA TELA DA CARTINHA --- */
+        #tela-cartinha {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            
+            /* 👇 MUDANÇA AQUI: GIF DE FUNDO DA CARTINHA 👇 */
+            /* Se quiser trocar, substitua a URL abaixo */
+            background: url('https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWJvNG5xMnJvZXZtZnM3cm9zOTd5Z3R5ajA1d3NtbXpkYjR3M2pzbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/t8xgPfC5oNIRMrNooe/giphy.gif') repeat;
+            /* 👆 ----------------------------------------- 👆 */
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* Fica por cima de tudo */
         }
-        @keyframes piscar {
-            50% { opacity: 0; }
+        .envelope {
+            background-color: rgba(255, 255, 255, 0.9); /* Leve transparência para ver o glitter atrás */
+            border: 4px dashed #cc3300;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 10px 10px 0px #cc3300;
+            max-width: 80%;
         }
-        .container {
-            background-color: rgba(255, 255, 255, 0.9);
-            border: 3px dashed #ff00ff;
-            border-radius: 15px;
-            padding: 30px;
-            max-width: 600px;
-            margin: 0 auto;
-            box-shadow: 5px 5px 15px #ff00ff;
-        }
-        img {
-            max-width: 100%;
-            border: 2px solid #00ffff;
-            margin-top: 15px;
-        }
-        marquee {
+        .botao-abrir {
+            background-color: #ff6600;
+            color: white;
+            font-family: "Comic Sans MS", sans-serif;
             font-size: 1.5em;
-            color: #ff00ff;
-            background-color: #00ffff;
-            padding: 10px;
-            margin: 20px 0;
             font-weight: bold;
-            border-radius: 5px;
+            padding: 15px 30px;
+            border: 3px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
         }
-        .rodape {
-            font-size: 0.8em;
-            margin-top: 30px;
-            color: #666;
+        .botao-abrir:active {
+            transform: scale(0.95);
         }
+
+        /* Restante do CSS original */
+        h1 { font-size: 2.8em; text-shadow: 2px 2px #ffcc00; margin-bottom: 10px; color: #ff6600; }
+        .container { background-color: rgba(255, 255, 255, 0.95); border: 3px dashed #ff6600; border-radius: 15px; padding: 25px; max-width: 650px; margin: 0 auto; box-shadow: 5px 5px 20px #ff6600; }
+        .janela-retro { background-color: #dfdfdf; border: 2px solid #fff; border-right: 2px solid #808080; border-bottom: 2px solid #808080; padding: 10px; margin: 20px auto; max-width: 80%; text-align: left; }
+        .janela-barra { background: linear-gradient(90deg, #cc3300, #ff8800); color: white; padding: 3px 10px; font-weight: bold; font-size: 0.9em; display: flex; justify-content: space-between; }
+        .janela-conteudo { background: white; border: 2px inset #fff; padding: 15px; text-align: center; }
+        .foto-casal { max-width: 100%; height: auto; border: 2px solid #ff6600; border-radius: 5px; }
+        marquee { font-size: 1.3em; color: #fff; background-color: #ff6600; padding: 8px; margin: 15px 0; font-weight: bold; }
+        #contador { font-size: 1.4em; background-color: #ffcc00; color: #000; padding: 10px; border-radius: 8px; display: inline-block; font-weight: bold; margin: 15px 0; border: 2px solid #ff6600; }
+        .player-musica { margin: 20px 0; background: #eee; padding: 10px; border-radius: 20px; display: inline-block; border: 1px solid #ffcc00; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>💕 Feliz 3 Meses, Amor! 💕</h1>
-        
-        <marquee scrollamount="10">~*~ Te amo muito!!! Vc é a top do meu orkut!!! ~*~</marquee>
 
-        <!-- GIF brega de corações -->
-        <img src="https://media.giphy.com/media/l4pTdcifPZLpDjL1e/giphy.gif" alt="Corações brilhantes">
-
-        <p><strong>Nossos primeiros 90 dias de muitos que virão!</strong></p>
-
-        <p>Você é a estrela do meu fotolog e a dona do meu MSN!</p>
-
-        <marquee direction="right" scrollamount="8">ღ ♡ ღ ♡ ღ ♡ ღ ♡ ღ</marquee>
-        
-        <div class="rodape">
-            Você é o visitante número: <strong>000001</strong>
+    <div id="tela-cartinha">
+        <div class="envelope">
+            <h2 style="color: #ff6600; margin-top: 0;">Você recebeu uma mensagem especial! 💌</h2>
+            <p style="font-size: 1.2em; color: #cc3300;"><strong>De:</strong> Pedro 🧑‍💻</p>
+            <p style="font-size: 1.2em; color: #cc3300;"><strong>Para:</strong> Minha Fada Figuinho 🧚🧡</p>
+            <button class="botao-abrir" onclick="abrirSurpresa()">ABRIR CARTINHA</button>
         </div>
     </div>
+
+    <div id="site-principal">
+        <div class="container">
+            <h1>STATUS: 3 meses perdidamente apaixonados! 🥰</h1>
+            
+            <marquee scrollamount="6">✦ ✨ 3 meses junto da mulher mais linda, engraçada e gentil do universo ✨ ✦</marquee>
+
+            <p style="margin-bottom: 5px;">Estamos juntos há exatamente:</p>
+            <div id="contador">Carregando nosso amor...</div>
+
+            <div class="janela-retro">
+                <div class="janela-barra">
+                    <span>meu_amor_com_voce.jpg</span>
+                    <span>[X]</span>
+                </div>
+                <div class="janela-conteudo">
+                    <img src="https://i.imgur.com/UmJTMMA.png" class="foto-casal" alt="Nossa Foto">
+                    <p><i>"Foto linda nossa no seu aniversário 🧡"</i></p>
+                </div>
+            </div>
+
+            <div class="player-musica">
+                <p style="margin: 0 0 5px 0; font-size: 0.8em; color: #555;">🎵 Som na caixa amor:</p>
+                <audio id="musica-fundo" controls loop>
+                    <source src="nossa-musica.mp3" type="audio/mpeg">
+                    Seu navegador não suporta áudio.
+                </audio>
+            </div>
+
+            <div style="text-align: left; padding: 10px; border-top: 2px dashed #ff6600; word-wrap: break-word;">
+                <p><strong>De:</strong> Pedro 🧑‍💻🤓</p>
+                <p><strong>Para:</strong> Minha Fada Figuinho 🧚🧡</p>
+                <p><strong>Depoimento:</strong> EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO EU TE AMO 🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡🧡</p>
+            </div>
+
+            <marquee direction="right" scrollamount="5">🌟 💎 🌟 Te amo infinito meu amor!!! 🌟 💎 🌟</marquee>
+        </div>
+    </div>
+
+    <script>
+        // Função para esconder a cartinha, revelando o site (e o letreiro já em movimento)
+        function abrirSurpresa() {
+            document.getElementById('tela-cartinha').style.display = 'none';
+            
+            // Dá o play automático na música agora que o usuário já interagiu!
+            document.getElementById('musica-fundo').play();
+        }
+
+        const dataInicio = new Date(2026, 1, 21, 20, 0, 0); 
+
+        function atualizarContador() {
+            const agora = new Date();
+            const diferenca = agora - dataInicio;
+
+            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+            document.getElementById('contador').innerHTML = 
+                `${dias} dias, ${horas}h, ${minutos}m e ${segundos}s! 💕`;
+        }
+
+        setInterval(atualizarContador, 1000);
+        atualizarContador();
+    </script>
 </body>
 </html>
